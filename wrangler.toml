@@ -1,3 +1,3 @@
-name = "nuvio-catalog-home-filter"
+name = "manifest-json"
 main = "nuvio-catalog-home-filter/worker.js"
 compatibility_date = "2026-11-29"
