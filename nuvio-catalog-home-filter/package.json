@@ -1,0 +1,9 @@
+{
+  "name": "nuvio-catalog-home-filter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
+
