@@ -1,0 +1,38 @@
+
+{
+  "id": "com.nuvio.tmdb.catalogs",
+  "version": "1.2.0",
+  "name": "Nuvio Empty Catalog",
+  "description": "Empty home screen",
+  "resources": [
+    "catalog",
+    {
+      "name": "meta",
+      "types": ["movie", "series"],
+      "idPrefixes": ["tt", "tmdb:"]
+    }
+  ],
+  "types": ["movie", "series"],
+  "catalogs": [],
+  "config": [
+    {
+      "key": "language",
+      "type": "text",
+      "title": "Language locale",
+      "default": "en-US",
+      "required": true
+    },
+    {
+      "key": "region",
+      "type": "text",
+      "title": "Region",
+      "default": "US",
+      "required": true
+    }
+  ],
+  "behaviorHints": {
+    "configurable": true,
+    "adult": false,
+    "p2p": false
+  }
+}
