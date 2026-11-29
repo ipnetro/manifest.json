@@ -1,0 +1,4 @@
+name = "nuvio-catalog-home-filter"
+main = "worker.js"
+compatibility_date = "2026-11-29"
+
