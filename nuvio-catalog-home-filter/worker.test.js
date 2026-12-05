@@ -45,3 +45,22 @@ test("passes catalog requests to the fixed upstream and transforms manifests", a
   assert.equal(requestedUrl, "https://catalog.nuvio.tv/catalog/movie/popular-movies.json?skip=20");
 });
 
+
+test("passes the root page through instead of parsing it as a manifest", async (t) => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("<html>configure</html>", { headers: { "content-type": "text/html" } });
+  t.after(() => { globalThis.fetch = originalFetch; });
+
+  const res = await worker.fetch(new Request("https://worker.test/"));
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), "<html>configure</html>");
+});
+
+test("returns 502 when the upstream cannot be reached", async (t) => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new TypeError("network down"); };
+  t.after(() => { globalThis.fetch = originalFetch; });
+
+  const res = await worker.fetch(new Request("https://worker.test/manifest.json"));
+  assert.equal(res.status, 502);
+});
