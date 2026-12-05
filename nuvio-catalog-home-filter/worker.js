@@ -40,13 +40,21 @@ export default {
 
     // Only fixed-origin paths are forwarded, so this endpoint cannot be used as an open proxy.
     const upstreamUrl = new URL(`${url.pathname}${url.search}`, UPSTREAM_ORIGIN);
-    const upstream = await fetch(upstreamUrl, {
-      method: request.method,
-      headers: { accept: request.headers.get("accept") ?? "application/json" },
-      redirect: "follow",
-    });
+    let upstream;
+    try {
+      upstream = await fetch(upstreamUrl, {
+        method: request.method,
+        headers: { accept: request.headers.get("accept") ?? "application/json" },
+        redirect: "follow",
+      });
+    } catch (error) {
+      return response(`Upstream request failed: ${error.message}`, 502, {
+        "content-type": "text/plain; charset=utf-8",
+      });
+    }
 
-    const isManifest = url.pathname.endsWith("/manifest.json") || url.pathname === "/";
+    // Only manifest.json is rewritten; "/" on the upstream is not a manifest and passes through.
+    const isManifest = url.pathname.endsWith("/manifest.json");
     if (!isManifest || !upstream.ok || request.method === "HEAD") {
       return response(upstream.body, upstream.status, {
         "content-type": upstream.headers.get("content-type") ?? "application/json; charset=utf-8",
